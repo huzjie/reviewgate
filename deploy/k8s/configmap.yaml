@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: reviewgate-config
+  namespace: reviewgate
+data:
+  config.yaml: |
+    provider: mock
+    api_key: ""
+    base_url: ""
+    model: ""
+    chunk_lines: 2000
+    rules:
+      enabled: []
+      categories: []
+      severity_min: low
+    git:
+      platform: local
+      token: ""
+      base_url: ""
+    output: reports

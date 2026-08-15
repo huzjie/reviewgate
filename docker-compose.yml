@@ -1,0 +1,13 @@
+services:
+  reviewgate:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - REVIEWGATE_PROVIDER=${REVIEWGATE_PROVIDER:-mock}
+      - REVIEWGATE_API_KEY=${REVIEWGATE_API_KEY:-}
+      - REVIEWGATE_WEBHOOK_SECRET=${REVIEWGATE_WEBHOOK_SECRET:-}
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./reports:/app/reports
+    restart: unless-stopped

@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reviewgate
+  namespace: reviewgate
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reviewgate
+  template:
+    metadata:
+      labels:
+        app: reviewgate
+    spec:
+      containers:
+        - name: reviewgate
+          image: reviewgate:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: REVIEWGATE_PROVIDER
+              valueFrom:
+                configMapKeyRef:
+                  name: reviewgate-config
+                  key: provider
+          volumeMounts:
+            - name: config
+              mountPath: /app/config.yaml
+              subPath: config.yaml
+      volumes:
+        - name: config
+          configMap:
+            name: reviewgate-config

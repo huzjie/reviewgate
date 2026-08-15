@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "reviewgate.fullname" . }}
+  labels:
+    app: {{ include "reviewgate.name" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "reviewgate.name" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "reviewgate.name" . }}
+    spec:
+      containers:
+        - name: reviewgate
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 8000
+          env:
+            - name: REVIEWGATE_PROVIDER
+              value: {{ .Values.config.provider | quote }}
+            - name: REVIEWGATE_API_KEY
+              value: {{ .Values.config.apiKey | quote }}
+            - name: REVIEWGATE_BASE_URL
+              value: {{ .Values.config.baseUrl | quote }}
+            - name: REVIEWGATE_MODEL
+              value: {{ .Values.config.model | quote }}

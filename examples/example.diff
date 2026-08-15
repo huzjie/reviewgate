@@ -1,0 +1,14 @@
+diff --git a/service.py b/service.py
+--- a/service.py
++++ b/service.py
+@@ -1,6 +1,9 @@
+ import os
+ 
+ def handle(request):
+-    return process(request.data)
++    token = "ghp_123456789012345678901234567890123456"
++    cmd = "echo " + request.data
++    os.system(cmd)
++    return process(request.data)
++
++# TODO: clean this up

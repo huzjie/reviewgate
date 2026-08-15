@@ -1,0 +1,34 @@
+# reviewgate configuration (copy to config.yaml)
+provider: mock          # mock | deepseek | qwen | kimi | glm | vllm | gpt | anthropic | gemini | ollama
+api_key: ""             # LLM API key (or use REVIEWGATE_API_KEY env)
+base_url: ""            # override provider base URL
+model: ""               # override model name
+max_tokens: 2048
+temperature: 0.1
+chunk_lines: 2000       # max diff lines per LLM chunk
+
+rules:
+  enabled: []           # restrict rule ids (empty = all)
+  categories: []        # restrict categories (empty = all)
+  severity_min: low     # low | medium | high | critical
+
+git:
+  platform: local       # local | github | gitlab | bitbucket
+  token: ""             # platform token (or GITHUB_TOKEN env)
+  base_url: ""          # self-hosted API URL
+  repo_dir: "."         # for local platform
+
+repos:                  # repos to sweep (comma-separated via CLI --repos)
+  - owner/repo
+
+output: reports
+webhook_secret: ""      # or REVIEWGATE_WEBHOOK_SECRET env
+
+review:
+  auto_comment: false
+  fail_on: critical     # verdict gate: critical | high | medium
+  max_findings_per_file: 25
+
+analytics:
+  window_days: 30
+  sweep_interval_hours: 24

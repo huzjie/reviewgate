@@ -1,0 +1,6 @@
+apiVersion: v2
+name: reviewgate
+description: AI-Powered Code Review & PR Governance Platform
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

@@ -1,0 +1,22 @@
+replicaCount: 1
+
+image:
+  repository: reviewgate
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+config:
+  provider: mock
+  apiKey: ""
+  baseUrl: ""
+  model: ""
+
+ingress:
+  enabled: false
+  host: reviewgate.example.com
+
+resources: {}
